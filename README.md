@@ -14,7 +14,7 @@ You can also consult with the [installation manual](https://nixos.org/manual/nix
 
 - Clone this repository to your local machine
   ```bash
-  git clone git@gitlab.sportradar.ag:d.mohar/nix-config
+  git clone git@github.com:davidmohar/nix-config.git
   cd nix-config
   ```
 - Start your development shell (only needed for first run)
@@ -23,9 +23,8 @@ You can also consult with the [installation manual](https://nixos.org/manual/nix
   ```
 - Build the system configuration and apply both system & home
   ```bash
-  nix build .#darwinConfigurations.macbook-aarch64.system
-  ./result/sw/bin/darwin-rebuild switch --flake .#macbook-aarch64
-  home-manager switch --flake .
+  nix build .#darwinConfigurations.jabuk.system
+  sudo ./result/sw/bin/darwin-rebuild switch --flake .#jabuk
   ```
 - **Enjoy!**
 
@@ -41,6 +40,6 @@ After first run, you can apply changes directly through your terminal since Nix 
 
 - Apply changes to your system configuration with
   ```bash
-  darwin-rebuild switch --flake .#macbook-aarch64
+  sudo darwin-rebuild switch --flake .#jabuk
   ```
-  _**Note:** switching system configuration will require administrative privileges on your machine._
+  _**Note:** switching system configuration always requires administrative privileges on your machine._
