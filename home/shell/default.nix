@@ -12,14 +12,16 @@
     ./neovim.nix
     ./ssh.nix
     ./starship.nix
-    ./zellij.nix
     ./zsh.nix
   ];
 
   home.packages = with pkgs; [
+    # AI
+    cursor-cli
     # Misc
     yq
     jq
+    pssh
     tcptraceroute
     httpie
   ];

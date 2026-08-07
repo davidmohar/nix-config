@@ -13,22 +13,11 @@ let
     la = "ls -la";
     cat = "bat";
 
-    # Tools
-    k = "kubectl";
-    ctx = "kubectx";
-    ns = "kubens";
-    tf = "terraform";
-    tg = "terragrunt";
-    ap = "awsprofile";
-
     # zsh reload
     szsh = "source ~/.zshrc";
 
     # Nix garbage collection
     garbage = "nix-collect-garbage -d";
-
-    # CyberArk Workaround
-    sudo = "sudo --preserve-env=PATH env";
   };
 in
 {
@@ -45,9 +34,6 @@ in
     initContent = ''
       export TERM="xterm-256color"
       bindkey -e
-
-      # Add Homebrew packages to PATH
-      export PATH=/opt/homebrew/bin:$PATH
     '';
   };
 }

@@ -1,23 +1,22 @@
-{
-  pkgs,
-  lib,
-  ...
-}:
-{
+{ pkgs
+, lib
+, ...
+}: {
   imports = [
     ./firefox.nix
     ./alacritty.nix
     ./vscode.nix
-    ./zed-editor.nix
+    ./cursor.nix
   ];
 
-  home.packages = lib.optionals pkgs.stdenv.isDarwin (
-    with pkgs;
-    [
-      gimp
-      rectangle
-      stats
-      discord
-    ]
-  );
+  home.packages = lib.optionals pkgs.stdenv.isDarwin (with pkgs; [
+    rectangle
+    stats
+    logseq
+    protonmail-desktop
+    proton-vpn
+    proton-pass
+  ]);
+
+  programs.discord.enable = true;
 }

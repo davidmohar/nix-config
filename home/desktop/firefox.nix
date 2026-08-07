@@ -1,13 +1,12 @@
-{
-  pkgs,
-  lib,
-  inputs,
-  config,
-  ...
-}:
-{
+{ pkgs
+, lib
+, inputs
+, config
+, ...
+}: {
   programs.firefox = {
     enable = true;
+    package = pkgs.firefox-bin;
 
     profiles.default = {
       id = 0;

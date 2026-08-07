@@ -6,27 +6,21 @@
 }: {
   programs.git = {
     enable = true;
-    aliases = {
-      co = "checkout";
-      cob = "checkout -b";
-      cm = "commit -m";
-      ca = "commit --amend";
-      pr = "pull --rebase";
-    };
 
     ignores = [
       ".DS_Store"
       ".vscode"
     ];
 
-    delta = {
-      enable = true;
-      options = {
-        line-numbers = true;
+    settings = {
+      aliases = {
+        co = "checkout";
+        cob = "checkout -b";
+        cm = "commit -m";
+        ca = "commit --amend";
+        pr = "pull --rebase";
       };
-    };
 
-    extraConfig = {
       branch.sort = "-committerdate";
       column.ui = "auto";
       commit.verbose = true;
@@ -69,11 +63,19 @@
       };
 
       tag.sort = "version:refname";
+
+      user = {
+        email = config.accounts.email.accounts.primary.address;
+        name = config.accounts.email.accounts.primary.realName;
+      };
     };
-  } // (
-    with config.accounts.email.accounts.primary; {
-      userEmail = address;
-      userName = realName;
-    }
-  );
+  };
+
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      line-numbers = true;
+    };
+  };
 }

@@ -6,8 +6,7 @@
 }: {
   programs.ssh = {
     enable = true;
-    controlPath = "none";
-    extraConfig = ''
-    '';
+    enableDefaultConfig = false;
+    settings."*".controlPath = "none";
   };
 }

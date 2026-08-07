@@ -2,8 +2,7 @@
   description = "Nix-powered system configuration & dotfiles";
 
   inputs = {
-    nixpkgs.follows = "nixpkgs-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     nur.url = github:nix-community/NUR;
@@ -17,17 +16,20 @@
       url = "github:numtide/flake-utils";
     };
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/master";
+      url = "github:LnL7/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
       url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
-      inputs.flake-utils.follows = "flake-utils";
+    };
+    nixpkgs-firefox-darwin = {
+      url = "github:bandithedoge/nixpkgs-firefox-darwin";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -46,10 +48,14 @@
 
         modules = [
           {
-            nixpkgs.overlays = [
-              inputs.nur.overlays.default
-              inputs.nix-vscode-extensions.overlays.default
-            ];
+            nixpkgs.overlays =
+              nixpkgs.lib.optional
+                pkgs.stdenv.isDarwin
+                inputs.nixpkgs-firefox-darwin.overlay ++
+              [
+                inputs.nur.overlays.default
+                inputs.nix-vscode-extensions.overlays.default
+              ];
           }
           ./home
           ./home/shell
@@ -74,7 +80,6 @@
 
       homeConfigurations = {
         "davidm" = mkHomeConfig "aarch64-darwin" ./users/davidm;
-        "linux" = mkHomeConfig "x86_64-linux" ./users/davidm;
       };
     } // flake-utils.lib.eachDefaultSystem (system:
     let

@@ -1,13 +1,10 @@
-{
-  pkgs,
-  lib,
-  inputs,
-  config,
-  system,
-  ...
-}:
-{
-  home.stateVersion = "25.05";
+{ pkgs
+, lib
+, inputs
+, config
+, system
+, ...
+}: {
   home.username = "davidm";
   home.homeDirectory = "/Users/davidm";
 

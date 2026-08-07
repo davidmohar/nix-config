@@ -15,6 +15,7 @@
         vscode-extensions.eamodio.gitlens
         vscode-extensions.editorconfig.editorconfig
         vscode-extensions.golang.go
+        vscode-extensions.hashicorp.terraform
         vscode-extensions.bbenoist.nix
         vscode-extensions.rust-lang.rust-analyzer
         vscode-extensions.github.copilot
@@ -25,7 +26,6 @@
       userSettings = {
         "editor.formatOnSave" = true;
         "github.copilot.editor.enableAutoCompletions" = true;
-        "terminal.integrated.fontFamily" = "Fira Code";
       };
     };
   };

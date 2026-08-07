@@ -4,10 +4,22 @@
 , config
 , ...
 }: {
-  programs.go.enable = true;
+  programs.go = {
+    enable = true;
+  };
+
+  programs.npm = {
+    enable = true;
+  };
 
   home.packages = with pkgs; [
+    # Terraform
+    terraform
+    terraform-docs
+    tflint
     # Tools
+    pre-commit
+    gopls
     devenv
     # Rust
     cargo
@@ -15,9 +27,6 @@
     rustfmt
     rust-analyzer
     # Node
-    nodejs
     yarn
-    # Nix
-    nixfmt
   ];
 }
