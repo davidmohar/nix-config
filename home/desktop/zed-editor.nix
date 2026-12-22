@@ -23,9 +23,6 @@
     ];
     userSettings = {
       buffer_font_size = 12;
-      features = {
-        copilot = true;
-      };
       telemetry = {
         diagnostics = false;
         metrics = false;

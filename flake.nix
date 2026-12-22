@@ -50,7 +50,7 @@
           {
             nixpkgs.overlays =
               nixpkgs.lib.optional
-                pkgs.stdenv.isDarwin
+                pkgs.stdenv.hostPlatform.isDarwin
                 inputs.nixpkgs-firefox-darwin.overlay ++
               [
                 inputs.nur.overlays.default

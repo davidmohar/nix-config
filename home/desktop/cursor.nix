@@ -27,6 +27,8 @@
         "extensions.autoCheckUpdates" = false;
         "update.mode" = "none";
         "window.autoDetectColorScheme" = true;
+        "rust-analyzer.inlayHints.typeHints.enable" = false;
+        "rust-analyzer.inlayHints.parameterHints.enable" = false;
       };
     };
   };

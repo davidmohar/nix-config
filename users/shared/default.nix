@@ -10,7 +10,7 @@
 
   nix = {
     enable = true;
-    extraOptions = lib.optionalString pkgs.stdenv.isDarwin ''
+    extraOptions = lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
       system = aarch64-darwin
       extra-platforms = aarch64-darwin x86_64-darwin
     '' + ''

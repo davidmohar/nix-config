@@ -4,13 +4,8 @@
 , config
 , ...
 }: {
-  programs.go = {
-    enable = true;
-  };
-
-  programs.npm = {
-    enable = true;
-  };
+  programs.go.enable = true;
+  programs.npm.enable = true;
 
   home.packages = with pkgs; [
     # Terraform
@@ -21,11 +16,14 @@
     pre-commit
     gopls
     devenv
+    delve
+    sqlx-cli
     # Rust
     cargo
     rustc
     rustfmt
     rust-analyzer
+    lld
     # Node
     yarn
   ];
