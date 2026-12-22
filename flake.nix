@@ -64,7 +64,7 @@
         ];
       };
     in
-    {
+    rec {
       darwinConfigurations = {
         "jabuk" = nix-darwin.lib.darwinSystem {
           specialArgs = { inherit nixpkgs inputs; };
@@ -80,6 +80,11 @@
 
       homeConfigurations = {
         "davidm" = mkHomeConfig "aarch64-darwin" ./users/davidm;
+      };
+
+      checks.aarch64-darwin = {
+        darwin-jabuk = darwinConfigurations.jabuk.system;
+        home-davidm = homeConfigurations.davidm.activationPackage;
       };
     } // flake-utils.lib.eachDefaultSystem (system:
     let
@@ -105,10 +110,12 @@
     extra-substituters = [
       "https://cache.nixos.org"
       "https://nix-community.cachix.org"
+      "https://shekaj.cachix.org"
     ];
     extra-trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "shekaj.cachix.org-1:W2LTEZwiQ09lX6AFPgI4fhErD6Wm+pl1lnhIdWfHiSw="
     ];
   };
 }

@@ -1,0 +1,62 @@
+name: Update flake inputs
+
+on:
+  schedule:
+    - cron: "30 0 * * 1" # Monday 00:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: macos-latest
+    env:
+      NIX_CONFIG: |
+        experimental-features = nix-command flakes
+        accept-flake-config = true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v22
+      - uses: cachix/cachix-action@v17
+        with:
+          name: shekaj
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          skipPush: ${{ secrets.CACHIX_AUTH_TOKEN == '' }}
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Update flake inputs
+        id: bump
+        run: |
+          before="$(git rev-parse HEAD)"
+          nix flake update --commit-lock-file
+          if [ "$(git rev-parse HEAD)" = "$before" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build nix-darwin system
+        if: steps.bump.outputs.changed == 'true'
+        run: nix build .#darwinConfigurations.jabuk.system --print-build-logs
+      - name: Build home-manager activation
+        if: steps.bump.outputs.changed == 'true'
+        run: nix build .#homeConfigurations.davidm.activationPackage --print-build-logs
+      - name: Open pull request
+        if: steps.bump.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/flake-update
+          delete-branch: true
+          title: "chore: bump inputs"
+          body: |
+            Weekly `nix flake update`. Both `darwinConfigurations.jabuk.system` and
+            `homeConfigurations.davidm.activationPackage` built successfully on macOS
+            before opening this PR.
+
+            See `flake.lock` for what moved.
+          labels: |
+            dependencies
+            nix
